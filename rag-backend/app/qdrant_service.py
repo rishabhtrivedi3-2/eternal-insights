@@ -1,7 +1,8 @@
 from qdrant_client import QdrantClient
 from qdrant_client.models import VectorParams, Distance
 from config import QDRANT_URL, COLLECTION_NAME
-client= QdrantClient(url=QDRANT_URL,timeout=60)
+# Disable compatibility check to avoid server version lookup warnings
+client= QdrantClient(url=QDRANT_URL, timeout=60, check_compatibility=False)
 def create_collection(vector_size):
     client.recreate_collection(
         collection_name=COLLECTION_NAME,
