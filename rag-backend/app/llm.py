@@ -7,7 +7,7 @@ from google.genai import types
 from dotenv import load_dotenv
 load_dotenv()
 
-api_key = os.environ.get("GEMINI_API_KEY")
+api_key = os.getenv("GEMINI_API_KEY")
 
 
 def generate_answer(query, chunks):
